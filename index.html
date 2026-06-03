@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>司洵老师课前给您的一封信 - 西瓜创客</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+            background: linear-gradient(180deg, #fdf8f0 0%, #faf5eb 30%, #f7f2e7 100%);
+            color: #3d3226;
+            line-height: 1.8;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== 顶部信封装饰 ===== */
+        .header-decor {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg,
+                #e8c97a 0%, #d4a853 15%, #e8c97a 30%,
+                #c4954a 45%, #e8c97a 60%,
+                #d4a853 75%, #e8c97a 100%);
+        }
+
+        /* ===== 顶部导航 — 置顶 ===== */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, #fdf8f0 0%, #faf5eb 100%);
+            padding: 8px 0;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            box-shadow: 0 2px 12px rgba(139, 105, 20, 0.08);
+        }
+        .top-nav::-webkit-scrollbar { display: none; }
+
+        .top-nav-inner {
+            display: flex;
+            gap: 8px;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        .top-nav a {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 14px;
+            background: #fdf8f0;
+            color: #5a4e3c;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 18px;
+            text-decoration: none;
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            flex-shrink: 0;
+            transition: all 0.2s;
+            letter-spacing: 0.5px;
+        }
+
+        .top-nav a:hover,
+        .top-nav a:active {
+            background: #d4a853;
+            color: #fff;
+            border-color: #d4a853;
+        }
+
+        .top-nav a .nav-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px; height: 18px;
+            background: #faf1dc;
+            color: #8b6914;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .top-nav a:hover .nav-num,
+        .top-nav a:active .nav-num {
+            background: rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        .top-nav a.active {
+            background: #d4a853;
+            color: #fff;
+            border-color: #d4a853;
+        }
+        .top-nav a.active .nav-num {
+            background: rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        /* ===== 主容器 ===== */
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 40px 28px 60px;
+        }
+
+        /* ===== 头部 ===== */
+        .header {
+            text-align: center;
+            padding: 36px 0 30px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: #f0e6d3;
+            color: #8b6914;
+            font-size: 13px;
+            letter-spacing: 4px;
+            padding: 6px 20px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #3d3226;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            color: #9e8b6f;
+            letter-spacing: 1px;
+        }
+
+        .header .divider {
+            width: 48px;
+            height: 3px;
+            background: #d4a853;
+            margin: 18px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ===== 问候语 ===== */
+        .greeting {
+            font-size: 16px;
+            color: #5a4e3c;
+            padding: 20px 24px;
+            background: rgba(255,255,255,0.55);
+            border-radius: 12px;
+            border-left: 4px solid #d4a853;
+            margin-bottom: 28px;
+            line-height: 2;
+        }
+
+        .greeting .signature {
+            text-align: right;
+            color: #8b6914;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* ===== 板块通用样式 ===== */
+        .section {
+            margin-bottom: 24px;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 16px rgba(139, 105, 20, 0.06);
+            border: 1px solid rgba(212, 168, 83, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, #d4a853, #e8c97a, #d4a853);
+            border-radius: 14px 14px 0 0;
+        }
+
+        .section-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: #faf1dc;
+            color: #8b6914;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #3d3226;
+            margin-bottom: 6px;
+        }
+
+        .section .section-desc {
+            font-size: 13px;
+            color: #a8967a;
+            margin-bottom: 18px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== 板块1：课程内容卡片 ===== */
+        .course-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .course-card {
+            background: #fdfaf5;
+            border-radius: 10px;
+            padding: 16px 14px;
+            border: 1px solid rgba(212, 168, 83, 0.18);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 105, 20, 0.1);
+        }
+
+        .course-card.span-2 { grid-column: span 2; }
+
+        .course-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .course-card h3 {
+            font-size: 15px;
+            color: #5a4e3c;
+            margin-bottom: 4px;
+        }
+
+        .course-card p {
+            font-size: 13px;
+            color: #8b7c65;
+            line-height: 1.6;
+        }
+
+        /* 课程卡片底部展开按钮 */
+        .preview-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 10px;
+            padding: 5px 14px;
+            background: linear-gradient(135deg, #d4a853, #c9952e);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(212, 168, 83, 0.35);
+            animation: btnPulse 2.5s ease-in-out infinite;
+            transition: all 0.2s;
+            font-family: inherit;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .preview-toggle:hover {
+            box-shadow: 0 4px 16px rgba(212, 168, 83, 0.5);
+            transform: translateY(-1px);
+        }
+        .preview-toggle.open {
+            background: #faf1dc;
+            color: #8b6914;
+            animation: none;
+            box-shadow: none;
+        }
+        @keyframes btnPulse {
+            0%, 100% { box-shadow: 0 2px 8px rgba(212, 168, 83, 0.35); }
+            50% { box-shadow: 0 2px 18px rgba(212, 168, 83, 0.6); }
+        }
+
+        /* ===== 作品画廊（简化版） ===== */
+        .preview-area {
+            display: none;
+            margin-top: 10px;
+            background: #fdfaf5;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .preview-area.show {
+            display: block;
+        }
+
+        /* ===== 孩子做什么 / AI做什么 / 学到什么 ===== */
+        .learning-points {
+            padding: 12px 14px;
+            background: #fefcf8;
+            border-top: 1px solid rgba(212, 168, 83, 0.12);
+        }
+        .lp-item {
+            font-size: 12px;
+            color: #5a4e3c;
+            line-height: 2;
+            padding: 2px 0;
+        }
+        .lp-label {
+            display: inline-block;
+            font-weight: 700;
+            color: #3d3226;
+            min-width: 96px;
+        }
+
+        /* ===== 音乐播放器 ===== */
+        .music-player-wrap {
+            margin-top: 12px;
+            background: #fdfaf5;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid rgba(212,168,83,0.12);
+        }
+        .music-player-label {
+            text-align: center;
+            font-size: 12px;
+            color: #7c6ba0;
+            padding: 8px 12px 4px;
+            font-weight: 500;
+        }
+        .music-iframe {
+            display: block;
+            border: none;
+        }
+        .music-player-note {
+            text-align: center;
+            font-size: 11px;
+            color: #a6937c;
+            padding: 4px 12px 8px;
+            margin: 0;
+        }
+
+        /* ===== 游戏预览 ===== */
+        .game-wrap {
+            position: relative;
+            background: #87CEEB;
+            text-align: center;
+        }
+        .game-canvas {
+            display: block;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #87CEEB 0%, #98FB98 100%);
+        }
+        .game-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .game-start-text {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+        }
+        .game-hint {
+            color: rgba(255,255,255,0.8);
+            font-size: 12px;
+            margin-top: 8px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+        }
+        .game-score-display {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: #5a4e3c;
+            padding: 6px 0 4px;
+        }
+        .game-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 6px 10px 10px;
+            flex-wrap: wrap;
+        }
+        .game-flap-btn {
+            display: inline-block;
+            padding: 10px 28px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #FFB300, #FF8F00);
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(255,141,0,0.25);
+            transition: transform 0.1s, box-shadow 0.1s;
+            letter-spacing: 0.5px;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+            user-select: none;
+        }
+        .game-flap-btn:active {
+            transform: scale(0.93);
+            box-shadow: 0 1px 4px rgba(255,141,0,0.15);
+        }
+        .game-restart-btn {
+            display: none;
+            padding: 8px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #5a4e3c;
+            background: #fefcf8;
+            border: 1.5px solid rgba(212,168,83,0.35);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.15s;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        .game-restart-btn.show {
+            display: inline-block;
+        }
+        .game-restart-btn:active {
+            background: #fdf3e0;
+        }
+
+        /* ===== 学习助手 ===== */
+        .chat-preview {
+            padding: 10px;
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 13px;
+            background: #fefcf8;
+        }
+        .chat-msg {
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 85%;
+            line-height: 1.7;
+            word-break: break-word;
+        }
+        .chat-msg.ai {
+            background: #faf1dc;
+            color: #5a4e3c;
+            margin-right: auto;
+        }
+        .chat-msg.user {
+            background: #d4a853;
+            color: #fff;
+            margin-left: auto;
+            text-align: right;
+        }
+        .chat-quick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 10px;
+        }
+        .chat-quick button {
+            padding: 4px 10px;
+            background: #fff;
+            border: 1px solid #e0d5c0;
+            border-radius: 12px;
+            font-size: 11px;
+            color: #8b7c65;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s;
+        }
+        .chat-quick button:hover {
+            background: #faf1dc;
+            border-color: #d4a853;
+            color: #8b6914;
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            border-top: 1px solid #f0e6d3;
+        }
+        .chat-input-row input {
+            flex: 1;
+            padding: 7px 12px;
+            border: 1px solid #e0d5c0;
+            border-radius: 16px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+        }
+        .chat-input-row input:focus { border-color: #d4a853; }
+        .chat-input-row button {
+            padding: 7px 16px;
+            background: #d4a853;
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+        }
+
+        /* ===== 板块2：能力提升 ===== */
+        .ability-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .ability-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 16px;
+            background: #fdfaf5;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 168, 83, 0.12);
+        }
+
+        .ability-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .ability-icon.expr   { background: #e8f0fe; }
+        .ability-icon.think  { background: #f0e6f6; }
+        .ability-icon.create { background: #fef3e2; }
+        .ability-icon.filter { background: #e2f0ea; }
+
+        .ability-text h4 {
+            font-size: 15px;
+            color: #3d3226;
+            margin-bottom: 2px;
+        }
+
+        .ability-text p {
+            font-size: 13px;
+            color: #8b7c65;
+            line-height: 1.6;
+        }
+
+        /* ===== 板块3：比赛机会 ===== */
+        .competition-highlight {
+            background: linear-gradient(135deg, #fef8ed 0%, #fdf2dc 100%);
+            border: 1px solid #e8c97a;
+            border-radius: 12px;
+            padding: 20px 20px 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .competition-highlight .big-num {
+            font-size: 42px;
+            font-weight: 800;
+            color: #d4a853;
+            line-height: 1;
+        }
+
+        .competition-highlight .big-label {
+            font-size: 14px;
+            color: #8b6914;
+            margin-top: 4px;
+            letter-spacing: 2px;
+        }
+
+        .advantage-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .advantage-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: #ffffff;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #5a4e3c;
+            border: 1px solid rgba(212, 168, 83, 0.25);
+            font-weight: 500;
+        }
+
+        .advantage-tag .tag-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #d4a853;
+        }
+
+        /* ===== 板块4：体验课提醒 ===== */
+        .reminder-box {
+            background: linear-gradient(135deg, #fef9f0 0%, #fef5e4 100%);
+            border: 2px solid #d4a853;
+            border-radius: 12px;
+            padding: 24px 22px;
+            text-align: center;
+        }
+
+        .reminder-box .reminder-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .reminder-box h3 {
+            font-size: 18px;
+            color: #8b6914;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .reminder-list {
+            text-align: left;
+            display: inline-block;
+        }
+
+        .reminder-list li {
+            font-size: 14px;
+            color: #5a4e3c;
+            padding: 6px 0;
+            padding-left: 22px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .reminder-list li::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #d4a853;
+            font-size: 10px;
+            top: 10px;
+        }
+
+        .reminder-cta {
+            margin-top: 18px;
+            display: inline-block;
+            background: linear-gradient(135deg, #d4a853, #c4954a);
+            color: #fff;
+            padding: 10px 32px;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(180, 130, 50, 0.3);
+        }
+
+        /* ===== 底部 ===== */
+        .footer {
+            text-align: center;
+            padding: 28px 0 0;
+            color: #b8a88a;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .footer .decor-line {
+            width: 32px;
+            height: 2px;
+            background: #d4c5a0;
+            margin: 0 auto 10px;
+            border-radius: 1px;
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 500px) {
+            .container { padding: 24px 16px 40px; }
+            .header h1 { font-size: 24px; }
+            .section { padding: 22px 16px; }
+            .course-grid { grid-template-columns: 1fr; }
+            .course-card.span-2 { grid-column: span 1; }
+            .advantage-tags { flex-direction: column; align-items: center; }
+            .game-canvas { max-width: 100% !important; }
+            .game-flap-btn { padding: 14px 40px; font-size: 17px; }
+            .music-iframe { height: 380px !important; }
+            .music-player-label, .music-player-note { font-size: 11px; }
+        }
+    </style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'e62e7a48cf004b0bb23609629625ec59'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+
+    <div class="header-decor"></div>
+
+    <div class="container">
+
+        <!-- ===== 头部 ===== -->
+        <div class="header">
+            <div class="header-badge">西 瓜 创 客</div>
+            <h1>司洵老师课前给您的一封信</h1>
+            <p class="subtitle">—— 关于AI学习，我想和您聊几句真心话</p>
+            <div class="divider"></div>
+        </div>
+
+        <!-- ===== 问候语 ===== -->
+        <div class="greeting">
+            <p>您好！我是司洵老师，在西瓜创客工作6年了。每次开课前，我都想和家长聊一聊：<strong>为什么孩子要学AI？学什么？怎么学？</strong></p>
+            <p>下面这封信不长，但每一句都是真心话，希望您花3分钟读完。</p>
+            <p class="signature">—— 司洵老师</p>
+        </div>
+
+        <!-- ===== 目录导航 — 置顶 ===== -->
+        <nav class="top-nav" id="topNav">
+            <div class="top-nav-inner">
+                <a href="#sec1"><span class="nav-num">壹</span> 学什么</a>
+                <a href="#sec2"><span class="nav-num">贰</span> 能力提升</a>
+                <a href="#sec3"><span class="nav-num">叁</span> 语数外</a>
+                <a href="#sec4"><span class="nav-num">肆</span> 比赛机会</a>
+                <a href="#sec5"><span class="nav-num">伍</span> 课前提醒</a>
+            </div>
+        </nav>
+
+        <!-- ===== 板块1：孩子学AI学的是什么 ===== -->
+        <div class="section" id="sec1">
+            <div class="section-num">壹</div>
+            <h2>孩子学AI，到底学的是什么？</h2>
+            <p class="section-desc">五个方向，五种创造力——看看孩子们做出了怎样的作品</p>
+
+            <div class="course-grid">
+                <!-- 🎨 AI动画 -->
+                <div class="course-card">
+                    <div class="course-icon">🎨</div>
+                    <h3>AI + 动画设计</h3>
+                    <p>用AI工具生成角色、场景和动画，理解图像生成原理，释放视觉创意天赋</p>
+                    <button type="button" class="preview-toggle" onclick="toggleMusic(this,'animDemo')" data-original="🎬 AI动画学习要点">🎬 AI动画学习要点</button>
+                    <div class="preview-area" id="animDemo">
+                        <div class="learning-points">
+                            <div class="lp-item"><span class="lp-label">📝 孩子做什么</span>设计故事板，定义角色、场景和关键情节</div>
+                            <div class="lp-item"><span class="lp-label">🤖 AI做什么</span>根据故事板生成完整场景、角色动画和转场特效</div>
+                            <div class="lp-item"><span class="lp-label">🎯 学到什么</span>完整动画制作流程，叙事设计 + AI 工具链的综合运用</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎵 AI音乐 -->
+                <div class="course-card">
+                    <div class="course-icon">🎵</div>
+                    <h3>AI + 音乐创作</h3>
+                    <p>探索AI谱曲、音色合成与节奏编排，让孩子亲手"训练"一首属于自己的AI音乐</p>
+                    <button type="button" class="preview-toggle" onclick="toggleMusic(this,'musicDemo')" data-original="🎵 点击试听AI音乐">🎵 点击试听AI音乐</button>
+                    <div class="preview-area" id="musicDemo">
+                        <div class="music-player-wrap">
+                            <div class="music-player-label">🎧 听听AI生成的歌曲（来自网易云音乐AI歌曲榜）</div>
+                            <iframe class="music-iframe" src="https://music.163.com/outchain/player?type=0&amp;id=9651277674&amp;auto=0&amp;height=430" 
+                                    frameborder="0" allow="autoplay" 
+                                    style="width:100%;height:450px;border-radius:8px;background:#fdfaf5;">
+                            </iframe>
+                            <p class="music-player-note">↑ 点击播放即可试听真实的AI创作歌曲（共50首）</p>
+                        </div>
+                        <div class="learning-points">
+                            <div class="lp-item"><span class="lp-label">📝 孩子做什么</span>写歌词、定风格，设计歌曲的情绪走向和结构</div>
+                            <div class="lp-item"><span class="lp-label">🤖 AI做什么</span>根据歌词和风格自动谱曲、编曲、生成完整歌曲</div>
+                            <div class="lp-item"><span class="lp-label">🎯 学到什么</span>完整音乐创作流程，歌词写作 + 曲式结构 + AI 工具链</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🎮 AI游戏 -->
+                <div class="course-card">
+                    <div class="course-icon">🎮</div>
+                    <h3>AI + 游戏开发</h3>
+                    <p>从游戏策划到AI逻辑编程，理解智能NPC、关卡生成背后的技术原理</p>
+                    <button type="button" class="preview-toggle" onclick="togglePreview(this,'gamePreview','game')">🕹️ 点击试玩游戏</button>
+                    <div class="preview-area" id="gamePreview">
+                        <div class="game-wrap" id="gameWrap">
+                            <canvas class="game-canvas" id="gameCanvas" width="620" height="300"></canvas>
+                            <div class="game-overlay" id="gameOverlay">
+                                <div class="game-start-text">🐦 小鸟飞行</div>
+                                <div class="game-hint">点击画面或下方按钮开始</div>
+                            </div>
+                        </div>
+                        <div class="game-controls">
+                            <div class="game-score-display">得分：<span id="gameScoreDisplay">0</span></div>
+                            <button type="button" class="game-flap-btn" id="gameFlapBtn" ontouchstart="event.preventDefault();gameFlap()" onmousedown="gameFlap()">🐦 点击跳跃</button>
+                            <button type="button" class="game-restart-btn" id="gameRestartBtn" onclick="resetGame()">🔄 重新开始</button>
+                        </div>
+                        <div class="learning-points">
+                            <div class="lp-item"><span class="lp-label">📝 孩子做什么</span>动手写一个可玩的游戏，设计规则、角色和交互逻辑</div>
+                            <div class="lp-item"><span class="lp-label">🤖 AI做什么</span>辅助代码生成、调试纠错，把孩子的游戏创意变成可运行的程序</div>
+                            <div class="lp-item"><span class="lp-label">🎯 学到什么</span>游戏开发基础逻辑（变量、条件判断、循环），编程思维实战训练</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📚 AI学习助手 -->
+                <div class="course-card">
+                    <div class="course-icon">📚</div>
+                    <h3>AI + 学习助手</h3>
+                    <p>搭建专属AI学科助手，学会用AI整理知识、解题思路，让AI成为学习伙伴</p>
+                    <button type="button" class="preview-toggle" onclick="togglePreview(this,'learnPreview','learn')">🤖 点击体验AI辅导</button>
+                    <div class="preview-area" id="learnPreview">
+                        <div class="chat-quick" id="learnQuick">
+                            <button type="button" onclick="quickLearn('鸡兔同笼怎么解？')">🐔 鸡兔同笼</button>
+                            <button type="button" onclick="quickLearn('什么是勾股定理？')">📐 勾股定理</button>
+                            <button type="button" onclick="quickLearn('教我一个英语单词记忆法')">🔤 单词记忆</button>
+                            <button type="button" onclick="quickLearn('古诗《静夜思》赏析')">📜 古诗赏析</button>
+                        </div>
+                        <div class="chat-preview" id="learnChat">
+                            <div class="chat-msg ai">👋 你好！我是你的AI学习助手。点击上方按钮快速提问，或在下方输入任何学习问题～</div>
+                        </div>
+                        <div class="chat-input-row">
+                            <input type="text" id="learnInput" placeholder="问我任何学习问题…" onkeypress="if(event.keyCode==13)askLearn()">
+                            <button type="button" onclick="askLearn()">发送</button>
+                        </div>
+                        <div class="learning-points">
+                            <div class="lp-item"><span class="lp-label">📝 孩子做什么</span>搭建专属的AI学科助手，训练它回答数学、语文、英语等各科问题</div>
+                            <div class="lp-item"><span class="lp-label">🤖 AI做什么</span>根据孩子输入的问题，给出结构化、有逻辑的解答和引导</div>
+                            <div class="lp-item"><span class="lp-label">🎯 学到什么</span>学会向AI提问的技巧，掌握 AI 辅助学习方法，培养信息检索与验证能力</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🤖 AI智能体 -->
+                <div class="course-card span-2">
+                    <div class="course-icon">🤖</div>
+                    <h3>AI + 智能体开发</h3>
+                    <p>动手创建属于自己的AI智能体，理解大模型的工作原理，从"AI的使用者"成长为"AI的创造者"</p>
+                    <button type="button" class="preview-toggle" onclick="togglePreview(this,'agentPreview','agent')">🚀 点击对话AI智能体</button>
+                    <div class="preview-area" id="agentPreview">
+                        <div class="chat-quick" id="agentQuick">
+                            <button type="button" onclick="quickAgent('帮我查一下北京的天气')">🌤️ 查天气</button>
+                            <button type="button" onclick="quickAgent('帮我制定一个学习计划')">📅 定计划</button>
+                            <button type="button" onclick="quickAgent('给我讲个笑话')">😄 讲笑话</button>
+                            <button type="button" onclick="quickAgent('用Python写一个计算器')">💻 写代码</button>
+                            <button type="button" onclick="quickAgent('介绍一下你自己')">🤖 自我介绍</button>
+                        </div>
+                        <div class="chat-preview" id="agentChat">
+                            <div class="chat-msg ai">🤖 你好！我是一个AI智能体。我能回答问题、写代码、制定计划、联网搜索——这些都是孩子们在课程中能亲手搭建的能力。点击上方按钮试试吧！</div>
+                        </div>
+                        <div class="chat-input-row">
+                            <input type="text" id="agentInput" placeholder="和AI智能体对话…" onkeypress="if(event.keyCode==13)askAgent()">
+                            <button type="button" onclick="askAgent()">发送</button>
+                        </div>
+                        <div class="learning-points">
+                            <div class="lp-item"><span class="lp-label">📝 孩子做什么</span>亲手搭建一个能对话、能调用工具的AI智能体</div>
+                            <div class="lp-item"><span class="lp-label">🤖 AI做什么</span>作为大模型底层支撑，执行孩子的指令，完成复杂任务</div>
+                            <div class="lp-item"><span class="lp-label">🎯 学到什么</span>理解大模型工作原理，掌握工具调用和知识库搭建，从使用者成长为创造者</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 板块2：能力提升 ===== -->
+        <div class="section" id="sec2">
+            <div class="section-num">贰</div>
+            <h2>学AI的过程中，孩子悄悄变强了</h2>
+            <p class="section-desc">AI是载体，真正的收获是底层能力的飞跃</p>
+
+            <div class="ability-list">
+                <div class="ability-item">
+                    <div class="ability-icon expr">💬</div>
+                    <div class="ability-text">
+                        <h4>表达能力 · 跟AI"说清楚"才是真本事</h4>
+                        <p>跟AI打交道，最大的门槛不是技术，而是<strong>能不能把需求说清楚</strong>。孩子想让AI画一只"帅气的龙"——太模糊，AI画不出来；改成"一条中国龙，金色鳞片，在云里飞，眼神威严"——立刻就有好结果。整个学习过程中，孩子反复经历"表达想法 → AI反馈 → 发现没说清楚 → 换一种方式再说"的循环。这种精准表达的能力，不是对着稿子念出来的，而是在一次次跟AI"较劲"中磨出来的。会跟AI高效沟通的孩子，将来跟人沟通也不会差。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon think">🧠</div>
+                    <div class="ability-text">
+                        <h4>思维能力 · 会拆解、会决策</h4>
+                        <p>AI项目天然要求"分解问题 → 设计流程 → 测试优化"。比如做一个AI游戏，孩子要先想清楚规则、角色、交互逻辑。这种"把大问题拆成小步骤"的思维习惯，比任何知识点都值钱。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon create">✨</div>
+                    <div class="ability-text">
+                        <h4>创造力与想象力 · 从"想"到"做"</h4>
+                        <p>AI工具把实现的门槛降到最低——孩子脑子里那个天马行空的想法，以前只能画出来，现在真的能做出来。从动画到音乐到智能体，创造不再是少数人的特权。当孩子发现"我能造东西"，那种自信是终身受益的。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon filter">🔍</div>
+                    <div class="ability-text">
+                        <h4>信息筛选能力 · 在海量信息中找真金</h4>
+                        <p>AI时代不缺信息，缺的是辨别信息的能力。孩子在使用AI工具的过程中，会反复经历"提问 → 获得结果 → 判断对错 → 修正再问"的循环。这不是被动接收，而是主动筛选与验证——信息素养就这样一点点长出来了。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 板块3：语数外怎么提升 ===== -->
+        <div class="section" id="sec3">
+            <div class="section-num">叁</div>
+            <h2>学AI，语数外也在悄悄进步</h2>
+            <p class="section-desc">AI不是"多学一门课"，而是让三门主科变得更强</p>
+
+            <div class="ability-list">
+                <div class="ability-item">
+                    <div class="ability-icon expr">📖</div>
+                    <div class="ability-text">
+                        <h4>语文 · 精准表达才是真功夫</h4>
+                        <p>跟AI"说清楚需求"这件事，本质上就是语文训练。孩子写提示词的过程——先想清楚要什么，再用最准确的语言描述出来，AI给结果后还要判断哪里不对、怎么改——这不就是"审题 → 构思 → 表达 → 修改"的完整写作闭环吗？在AI课上，孩子不知不觉练了几十上百次。更妙的是，<strong>AI秒给反馈</strong>——说得含糊就出烂结果，说得精准就出好作品，孩子自己就能感受到"把话说清楚"有多大力量。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon think">🧮</div>
+                    <div class="ability-text">
+                        <h4>数学 · 逻辑思维在实战中长出来</h4>
+                        <p>制作AI游戏、设计智能体，本质上就是在做"数学建模"——把现实问题抽象成规则和逻辑。孩子要理解变量（血量、分数）、条件判断（如果碰到敌人就扣血）、循环（不断生成障碍物）……这些底层逻辑和数学思维<strong>一脉相承</strong>。更关键的是，数学课本上的"应用题"是编的，而AI项目里的逻辑问题是<strong>真实发生的</strong>——"为什么我的角色跳不起来？哦，是数值设错了。"这种"发现问题 → 定位原因 → 修正参数"的过程，才是数学思维最该有的样子。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon create">🌍</div>
+                    <div class="ability-text">
+                        <h4>英语 · 从"考试科目"变成"真实工具"</h4>
+                        <p>AI工具的操作界面、提示词和前沿资料很多是英文的。孩子在操作过程中会自然接触到大量英语单词和表达——<strong>不是为了背而背，而是因为"要用"所以去学</strong>。当一个孩子发现"看懂这个英文提示，AI就能做出更酷的效果"，英语在他眼里就不再是试卷上的完形填空，而是一把钥匙。这种从"被动学"到"主动用"的转变，比背多少单词都更有价值。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 板块4：白名单比赛机会 ===== -->
+        <div class="section" id="sec4">
+            <div class="section-num">肆</div>
+            <h2>抓住白名单比赛的黄金窗口期</h2>
+            <p class="section-desc">学AI不只是兴趣——这是能写进简历的硬成果</p>
+
+            <div class="competition-highlight">
+                <div class="big-num">97%</div>
+                <div class="big-label">司洵老师带队 · 竞赛获奖率</div>
+
+                <div class="advantage-tags">
+                    <div class="advantage-tag">
+                        <span class="tag-dot"></span> 白名单赛事，权威认证
+                    </div>
+                    <div class="advantage-tag">
+                        <span class="tag-dot"></span> 去年刚兴起，参赛人数少
+                    </div>
+                    <div class="advantage-tag">
+                        <span class="tag-dot"></span> 获奖比例高，机会大
+                    </div>
+                    <div class="advantage-tag">
+                        <span class="tag-dot"></span> 赛制尚不严格，红利期
+                    </div>
+                </div>
+            </div>
+
+            <div class="ability-list" style="margin-bottom:14px;">
+                <div class="ability-item">
+                    <div class="ability-icon think" style="background:#fef3e2;">🏅</div>
+                    <div class="ability-text">
+                        <h4>什么是白名单比赛？为什么重要？</h4>
+                        <p>白名单赛事是由<strong>教育部官方认证</strong>的全国性竞赛，获奖证书含金量远高于普通商业比赛。在小升初、中考的综合素质评价中，白名单获奖是<strong>最硬核的加分项之一</strong>。AI智能体开发赛道是去年才新列入白名单的新兴方向，知道的人少、参与的人更少。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon create" style="background:#e8f0fe;">⏱️</div>
+                    <div class="ability-text">
+                        <h4>为什么说现在是"最好的时机"？</h4>
+                        <p>这个赛道<strong>去年才正式纳入白名单</strong>，很多家长和孩子还不知道。参赛人数少 + 获奖名额多 + 赛制相对宽松 = <strong style="color:#8b6914;">难得的窗口期</strong>。对比一下：信息学奥赛办了三十多年，每年几十万人抢几百个名额；而AI智能体赛道去年才起步，参赛人数不到信息学奥赛的零头，获奖比例高出好几个量级。等大家都反应过来、选手暴涨的时候，竞争就是另一个量级了。早一步参与，早一步拿结果。</p>
+                    </div>
+                </div>
+                <div class="ability-item">
+                    <div class="ability-icon filter" style="background:#f0e6f6;">🎯</div>
+                    <div class="ability-text">
+                        <h4>我们的课程跟比赛有什么关系？</h4>
+                        <p>课程内容<strong>直接对标比赛要求</strong>。孩子学完智能体开发模块，已经具备了参赛的核心技能——搭建AI智能体、设计交互逻辑、调试优化模型。司洵老师带赛6年、获奖率97%，从选题方向到作品打磨到答辩技巧，每一步都有成熟的辅导体系。不是"学完再准备"，而是<strong>"边学边备战"</strong>，课程学完、作品也就有了。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== 板块5：体验课提醒 ===== -->
+        <div class="section" id="sec5" style="border-color: rgba(212, 168, 83, 0.35);">
+            <div class="section-num">伍</div>
+            <h2>请认真对待这次体验课</h2>
+            <p class="section-desc">不只是"试一下"，而是一次真正的AI启蒙</p>
+
+            <div class="reminder-box">
+                <div class="reminder-icon">📋</div>
+                <h3>课前，请帮孩子做好这三件事</h3>
+                <ul class="reminder-list">
+                    <li><strong>安排好固定时间</strong>：课程有连贯性，每节课的作品是下一节的基础。建议把课程时间写进孩子的日程表，不轻易请假。</li>
+                    <li><strong>准备好上课设备</strong>：电脑或平板都可以上课！AI课程需要孩子动手操作，笔记本电脑、台式机或平板都能满足学习需求，不推荐用手机（屏幕太小，影响操作体验）。</li>
+                    <li><strong>陪孩子聊一次AI</strong>：上课前，问问孩子"你觉得AI能做什么？你想让AI帮你做什么？"——不需要正确答案，只是帮孩子带着好奇走进课堂。</li>
+                </ul>
+            </div>
+
+            <p style="text-align:center; margin-top: 18px; font-size: 15px; color: #5a4e3c; line-height: 1.9;">
+                体验课不是"随便看看"，<br>
+                它是孩子<strong style="color:#8b6914;">打开AI世界的第一扇门</strong>。<br>
+                认真对待这一次，孩子会发现——<br>
+                <strong style="color:#3d3226;">原来我不是只会玩游戏，我还能创造世界。</strong>
+            </p>
+        </div>
+
+        <!-- ===== 底部 ===== -->
+        <div class="footer">
+            <div class="decor-line"></div>
+            <p>西瓜创客 · 司洵老师</p>
+            <p>期待在课堂上见到您和孩子的笑脸 ✨</p>
+        </div>
+
+    </div>
+
+    <!-- ================================================================ -->
+    <!--                        JavaScript 交互脚本                        -->
+    <!-- ================================================================ -->
+    <script>
+    // ==================== 作品展开/收起管理 ====================
+    var activePreview = null;
+
+    function stopActivePreview() {
+        if (!activePreview) return;
+        if (activePreview === 'game') stopGame();
+        activePreview = null;
+    }
+
+    function toggleMusic(btn, areaId) {
+        togglePreview(btn, areaId, 'music');
+    }
+
+    function togglePreview(btn, areaId, type) {
+        var area = document.getElementById(areaId);
+        var isOpen = area.classList.contains('show');
+        if (isOpen) {
+            area.classList.remove('show');
+            btn.classList.remove('open');
+            btn.innerHTML = btn.getAttribute('data-original') || btn.innerHTML;
+            stopActivePreview();
+        } else {
+            document.querySelectorAll('.preview-area.show').forEach(function(a) { a.classList.remove('show'); });
+            document.querySelectorAll('.preview-toggle.open').forEach(function(b) {
+                b.classList.remove('open');
+                if (b.getAttribute('data-original')) b.innerHTML = b.getAttribute('data-original');
+            });
+            stopActivePreview();
+            area.classList.add('show');
+            btn.classList.add('open');
+            if (!btn.getAttribute('data-original')) btn.setAttribute('data-original', btn.innerHTML);
+            btn.innerHTML = btn.innerHTML.replace('点击观看作品演示','收起作品').replace('试玩','收起作品').replace('体验AI辅导','收起作品').replace('对话AI智能体','收起作品').replace('试听AI音乐','收起音乐');
+            activePreview = type;
+            if (type === 'game') startGame();
+        }
+    }
+
+    // ==================== 🎮 作品3：完整 Flappy Bird 游戏（手机优化版） ====================
+    var gameCanvas, gameCtx, gameRunning = false, gameRAF;
+    var bird = {}, pipes = [], score = 0, gameStarted = false, gameOverFlag = false;
+    var gameW = 620, gameH = 300;
+
+    function initGameCanvas() {
+        gameCanvas = document.getElementById('gameCanvas');
+        if (!gameCanvas) return;
+        gameCtx = gameCanvas.getContext('2d');
+        resetGame();
+    }
+
+    function resetGame() {
+        bird = { x: 100, y: gameH / 2, vy: 0, r: 14 };
+        pipes = [];
+        score = 0;
+        gameStarted = false;
+        gameOverFlag = false;
+        updateScoreDisplay();
+        var overlay = document.getElementById('gameOverlay');
+        if (overlay) overlay.style.display = 'flex';
+        var restartBtn = document.getElementById('gameRestartBtn');
+        if (restartBtn) restartBtn.classList.remove('show');
+        drawGameFrame();
+    }
+
+    function updateScoreDisplay() {
+        var display = document.getElementById('gameScoreDisplay');
+        if (display) display.textContent = score;
+    }
+
+    function startGame() {
+        if (!gameCanvas) initGameCanvas();
+        gameW = Math.min(gameCanvas.parentElement.clientWidth || 620, 620);
+        gameCanvas.width = gameW;
+        gameCanvas.height = gameH;
+        gameCanvas.style.width = gameW + 'px';
+        gameCanvas.style.height = gameH + 'px';
+        resetGame();
+        gameRunning = true;
+        gameRAF = requestAnimationFrame(gameLoop);
+        // 绑定事件
+        gameCanvas.onclick = gameFlap;
+        gameCanvas.addEventListener('touchend', function(e) {
+            e.preventDefault();
+            gameFlap();
+        });
+        document.addEventListener('keydown', gameKeyHandler);
+    }
+
+    function gameKeyHandler(e) {
+        if (e.code !== 'Space' || !gameRunning) return;
+        e.preventDefault();
+        if (gameOverFlag) { resetGame(); return; }
+        if (!gameStarted) { gameStarted = true; document.getElementById('gameOverlay').style.display = 'none'; }
+        bird.vy = -5.5;
+    }
+
+    function gameFlap() {
+        if (gameOverFlag) { resetGame(); return; }
+        if (!gameStarted) { gameStarted = true; document.getElementById('gameOverlay').style.display = 'none'; }
+        bird.vy = -5.5;
+    }
+
+    function stopGame() {
+        gameRunning = false;
+        if (gameRAF) cancelAnimationFrame(gameRAF);
+        document.removeEventListener('keydown', gameKeyHandler);
+        gameCanvas.onclick = null;
+        gameCanvas.removeEventListener('touchend', gameFlap);
+    }
+
+    function gameLoop() {
+        if (!gameRunning) return;
+        updateGame();
+        drawGameFrame();
+        gameRAF = requestAnimationFrame(gameLoop);
+    }
+
+    function updateGame() {
+        if (!gameStarted || gameOverFlag) return;
+        // 重力（降低灵敏度）
+        bird.vy += 0.35;
+        bird.y += bird.vy;
+        // 边界
+        if (bird.y - bird.r < 0 || bird.y + bird.r > gameH) { gameOverFlag = true; onGameOver(); return; }
+        // 生成管道（加大间距，降低难度）
+        if (pipes.length === 0 || pipes[pipes.length - 1].x < gameW - 240) {
+            var gapY = 90 + Math.random() * 80;
+            var gapSize = 125;
+            pipes.push({ x: gameW, gapY: gapY, gapSize: gapSize, scored: false });
+        }
+        // 更新管道（减慢速度）
+        for (var i = pipes.length - 1; i >= 0; i--) {
+            pipes[i].x -= 2.0;
+            if (pipes[i].x < -60) { pipes.splice(i, 1); continue; }
+            // 碰撞检测
+            if (bird.x + bird.r > pipes[i].x - 30 && bird.x - bird.r < pipes[i].x + 30) {
+                if (bird.y - bird.r < pipes[i].gapY - pipes[i].gapSize / 2 ||
+                    bird.y + bird.r > pipes[i].gapY + pipes[i].gapSize / 2) {
+                    gameOverFlag = true;
+                    onGameOver();
+                }
+            }
+            // 计分
+            if (!pipes[i].scored && pipes[i].x + 30 < bird.x) {
+                pipes[i].scored = true;
+                score++;
+                updateScoreDisplay();
+            }
+        }
+    }
+
+    function onGameOver() {
+        var restartBtn = document.getElementById('gameRestartBtn');
+        if (restartBtn) restartBtn.classList.add('show');
+    }
+
+    function drawGameFrame() {
+        if (!gameCtx || !gameCanvas) return;
+        var ctx = gameCtx;
+        ctx.clearRect(0, 0, gameW, gameH);
+
+        // 天空渐变
+        var skyGrad = ctx.createLinearGradient(0, 0, 0, gameH);
+        skyGrad.addColorStop(0, '#87CEEB');
+        skyGrad.addColorStop(0.7, '#90EE90');
+        skyGrad.addColorStop(1, '#228B22');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, gameW, gameH);
+
+        // 云朵
+        drawCloud(80, 40, 30);
+        drawCloud(gameW - 120, 60, 25);
+        drawCloud(gameW / 2 + 50, 30, 20);
+
+        // 管道
+        pipes.forEach(function(p) {
+            var pipeW = 40;
+            // 上管道
+            var gradUp = ctx.createLinearGradient(p.x, 0, p.x + pipeW, 0);
+            gradUp.addColorStop(0, '#2d8a2d');
+            gradUp.addColorStop(0.5, '#4caf50');
+            gradUp.addColorStop(1, '#2d8a2d');
+            ctx.fillStyle = gradUp;
+            var upH = p.gapY - p.gapSize / 2;
+            // 管道主体
+            roundRect(ctx, p.x - pipeW / 2, 0, pipeW, upH - 20, 6);
+            ctx.fill();
+            // 管道口
+            ctx.fillStyle = '#388e3c';
+            roundRect(ctx, p.x - pipeW / 2 - 4, upH - 28, pipeW + 8, 12, 4);
+            ctx.fill();
+
+            // 下管道
+            var dnY = p.gapY + p.gapSize / 2;
+            ctx.fillStyle = gradUp;
+            roundRect(ctx, p.x - pipeW / 2, dnY + 20, pipeW, gameH - dnY - 20, 6);
+            ctx.fill();
+            ctx.fillStyle = '#388e3c';
+            roundRect(ctx, p.x - pipeW / 2 - 4, dnY + 16, pipeW + 8, 12, 4);
+            ctx.fill();
+        });
+
+        // 小鸟
+        var b = bird;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(Math.min(Math.max(b.vy * 0.08, -0.5), 0.5));
+        // 身体
+        var bodyGrad = ctx.createLinearGradient(0, -b.r, 0, b.r);
+        bodyGrad.addColorStop(0, '#FFD54F');
+        bodyGrad.addColorStop(0.5, '#FFB300');
+        bodyGrad.addColorStop(1, '#FF8F00');
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        // 翅膀
+        ctx.fillStyle = '#FFF8E1';
+        ctx.beginPath();
+        ctx.ellipse(-6, 2, 8, 5, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+        // 眼睛
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(6, -4, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#333';
+        ctx.beginPath();
+        ctx.arc(7, -3, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(8, -4, 1, 0, Math.PI * 2);
+        ctx.fill();
+        // 嘴巴
+        ctx.fillStyle = '#FF6D00';
+        ctx.beginPath();
+        ctx.moveTo(10, -1);
+        ctx.lineTo(18, -1);
+        ctx.lineTo(10, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 分数
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 36px "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.shadowColor = 'rgba(0,0,0,0.3)';
+        ctx.shadowBlur = 6;
+        ctx.fillText(score, gameW / 2, 50);
+        ctx.shadowBlur = 0;
+
+        // 游戏结束
+        if (gameOverFlag) {
+            ctx.fillStyle = 'rgba(0,0,0,0.45)';
+            ctx.fillRect(0, 0, gameW, gameH);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 24px "PingFang SC", sans-serif';
+            ctx.fillText('游戏结束', gameW/2, gameH/2 - 18);
+            ctx.font = '14px "PingFang SC", sans-serif';
+            ctx.fillText('得分: ' + score + '  点击「重新开始」继续', gameW/2, gameH/2 + 16);
+        }
+    }
+
+    function drawCloud(x, y, s) {
+        var ctx = gameCtx;
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
+        ctx.beginPath();
+        ctx.arc(x, y, s, 0, Math.PI*2);
+        ctx.arc(x+s*0.8, y-s*0.3, s*0.8, 0, Math.PI*2);
+        ctx.arc(x+s*1.5, y, s*0.9, 0, Math.PI*2);
+        ctx.arc(x-s*0.5, y, s*0.7, 0, Math.PI*2);
+        ctx.fill();
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+    }
+
+    // ==================== 📚 作品4：AI学习助手 ====================
+    var learnQA = {
+        '鸡兔同笼': '🐔🐰 鸡兔同笼，经典数学趣题！\n\n解法：假设全是鸡，35个头 → 70只脚。但实际有94只脚，多了24只脚。\n每只兔比鸡多2只脚 → 兔 = 24÷2 = 12只\n鸡 = 35-12 = 23只\n\n验算：12×4 + 23×2 = 48+46 = 94 ✅\n\n小朋友，你学会了吗？试试这个：笼子里有20个头，56只脚，鸡兔各几只？',
+        '勾股定理': '📐 勾股定理是几何学中最美的定理之一！\n\n在一个直角三角形中：\n斜边的平方 = 两条直角边的平方和\n即：a² + b² = c²\n\n最经典的例子：3² + 4² = 9 + 16 = 25 = 5²\n\n古人称之为"勾三股四弦五"。这个定理在建筑、导航、物理中都有广泛应用！',
+        '单词记忆': '🔤 推荐三个超有效的英语单词记忆法：\n\n1️⃣ 词根词缀法：\n"tele"=远 → telephone(远+声音=电话), telescope(远+看=望远镜)\n\n2️⃣ 联想记忆法：\npest(害虫) → 拍死它 → 害虫当然要拍死！\n\n3️⃣ 语境记忆法：\n不要孤立背单词，要用句子记！\n比如记"abandon"时记一句话："Never abandon your dreams."',
+        '静夜思': '📜 《静夜思》—— 李白\n\n床前明月光，疑是地上霜。\n举头望明月，低头思故乡。\n\n赏析：这首诗只有20个字，却道尽了游子的思乡之情。\n前两句写景——月光如霜，清冷孤寂；\n后两句抒情——抬头看到月亮，低头想到了家乡。\n\n李白用了最朴素的对比手法：举头↔低头，形成了情感的起伏。\n这就是"以景写情"的绝佳范例！',
+        '质数': '🔢 质数是数学世界的"原子"！\n\n质数：只能被1和自身整除的数（且大于1）\n2, 3, 5, 7, 11, 13, 17, 19, 23, 29...\n\n有趣的知识：\n• 2是唯一的偶质数\n• 质数有无穷多个（已被欧几里得证明）\n• 最大的已知质数有2400多万位！\n• 质数是现代加密技术的基础',
+        'hello': '👋 你好呀！我是你的AI学习伙伴。\n\n我可以帮你解答数学、语文、英语、科学等各种学科问题。试试问我一个具体的问题吧！',
+        '谢谢': '😊 不客气！学习是一件快乐的事，有问题随时找我～',
+        '再见': '👋 再见！记得复习今天学的内容哦，温故而知新！',
+    };
+
+    function addLearnMsg(text, type) {
+        var chat = document.getElementById('learnChat');
+        var div = document.createElement('div');
+        div.className = 'chat-msg ' + type;
+        div.textContent = text;
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function quickLearn(q) {
+        var input = document.getElementById('learnInput');
+        input.value = q;
+        askLearn();
+    }
+
+    function askLearn() {
+        var input = document.getElementById('learnInput');
+        var q = input.value.trim();
+        if (!q) return;
+        addLearnMsg(q, 'user');
+        input.value = '';
+        // 关键词匹配
+        var reply = null;
+        for (var key in learnQA) {
+            if (q.indexOf(key) !== -1) { reply = learnQA[key]; break; }
+        }
+        if (!reply) {
+            reply = '🤔 这是个好问题！作为AI学习助手，我的知识库还在不断扩充中。\n\n你可以试试问我：\n• "鸡兔同笼怎么解？"\n• "什么是勾股定理？"\n• "怎么记英语单词？"\n• "什么是质数？"\n• "静夜思怎么赏析？"';
+        }
+        setTimeout(function() { addLearnMsg(reply, 'ai'); }, 400);
+    }
+
+    // ==================== 🤖 作品5：AI智能体 ====================
+    var agentQA = {
+        '天气': '🌤️ 查询结果：北京今日天气——\n\n☀️ 晴转多云\n🌡️ 温度：18°C ~ 28°C\n💨 风力：北风 3-4级\n💧 湿度：45%\n\n提示：这是一个演示——真实的AI智能体可以接入天气API获取实时数据，这就是"工具调用"能力！在课程中，孩子能亲手搭建这样的智能体。',
+        '计划': '📅 为你定制学习计划：\n\n🕖 早晨 7:00-7:30 — 晨读（英语/语文交替）\n🕘 晚间 18:30-19:15 — 数学练习\n🕗 晚间 19:30-20:00 — AI编程实践\n🕙 睡前 21:00-21:20 — 回顾当天所学\n\n📌 建议：\n• 使用番茄工作法（25分钟学习+5分钟休息）\n• 周末可以做一个小项目，把本周学到的AI技能用起来！\n\n需要调整吗？告诉我你的具体情况～',
+        '笑话': '😄 给你讲一个程序员笑话：\n\n为什么程序员总是分不清万圣节和圣诞节？\n\n因为 Oct 31 = Dec 25 ！\n\n（解释：八进制31 = 十进制25，Oct是十月也是八进制，Dec是十二月也是十进制）\n\n😂 不好笑？再来一个：\n\n一个测试工程师走进一家酒吧，要了一杯啤酒🍺\n要了0杯啤酒\n要了999999杯啤酒\n要了-1杯啤酒\n要了一只蜥蜴🦎\n\n然后——酒吧就崩溃了！',
+        '代码': '💻 好的，这是一个Python计算器程序：\n\n```python\ndef calculator():\n    print("简单计算器")\n    print("1.加法 2.减法 3.乘法 4.除法")\n    \n    choice = input("选择运算(1/2/3/4): ")\n    a = float(input("输入第一个数: "))\n    b = float(input("输入第二个数: "))\n    \n    if choice == "1":\n        print(f"{a} + {b} = {a+b}")\n    elif choice == "2":\n        print(f"{a} - {b} = {a-b}")\n    elif choice == "3":\n        print(f"{a} × {b} = {a*b}")\n    elif choice == "4":\n        if b != 0:\n            print(f"{a} ÷ {b} = {a/b}")\n        else:\n            print("错误：不能除以0！")\n\ncalculator()\n```\n\n试试复制这段代码运行吧！想加更多功能（如开方、幂运算）也可以问我～',
+        '介绍': '🤖 你好！我是AI智能体——一个由代码驱动的智能助手。\n\n🔧 我能做什么？\n• 💬 自然对话，回答问题\n• 🔍 调用工具（天气查询、日历、搜索等）\n• 📊 分析数据并生成报告\n• 💻 写代码解决实际问题\n\n🎓 在西瓜创客的AI智能体课程中，孩子们将：\n1. 学习大模型的工作原理\n2. 亲手搭建自己的AI智能体\n3. 学会使用工具调用和知识库\n4. 把智能体部署到微信、飞书等平台\n\n✨ 从"AI的使用者"变成"AI的创造者"！',
+        'hello': '👋 嗨！欢迎来到AI智能体的世界！\n\n这里不是冷冰冰的代码，而是一个有温度、有能力的AI助手。你可以问我任何问题——查天气、定计划、写代码、甚至讲笑话！\n\n想试试什么功能？',
+    };
+
+    function addAgentMsg(text, type) {
+        var chat = document.getElementById('agentChat');
+        var div = document.createElement('div');
+        div.className = 'chat-msg ' + type;
+        div.textContent = text;
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+    }
+
+    function quickAgent(q) {
+        var input = document.getElementById('agentInput');
+        input.value = q;
+        askAgent();
+    }
+
+    function askAgent() {
+        var input = document.getElementById('agentInput');
+        var q = input.value.trim();
+        if (!q) return;
+        addAgentMsg(q, 'user');
+        input.value = '';
+        var reply = null;
+        for (var key in agentQA) {
+            if (q.indexOf(key) !== -1) { reply = agentQA[key]; break; }
+        }
+        if (!reply) {
+            reply = '🤖 这是一个很好的问题！\n\n在真实的AI智能体中，我可以联网搜索、调用API来获取准确的答案。\n\n你可以试试问我：\n• "介绍一下你自己"\n• "帮我查天气"\n• "制定学习计划"\n• "讲个笑话"\n• "写一个Python计算器"\n\n这些都是孩子们在课程中能搭建的真实功能！';
+        }
+        setTimeout(function() { addAgentMsg(reply, 'ai'); }, 500);
+    }
+
+    // ==================== 滚动导航高亮 ====================
+    (function() {
+        var nav = document.getElementById('topNav');
+        var links = nav.querySelectorAll('a');
+        var sections = [];
+        links.forEach(function(a) {
+            var id = a.getAttribute('href').substring(1);
+            var el = document.getElementById(id);
+            if (el) sections.push({ el: el, a: a });
+        });
+        function updateActive() {
+            var st = window.pageYOffset || document.documentElement.scrollTop;
+            var active = null;
+            sections.forEach(function(s) {
+                if (s.el.offsetTop - 80 <= st) active = s;
+            });
+            links.forEach(function(a) { a.classList.remove('active'); });
+            if (active) active.a.classList.add('active');
+        }
+        window.addEventListener('scroll', updateActive);
+        updateActive();
+    })();
+    </script>
+
+</body>
+</html>
